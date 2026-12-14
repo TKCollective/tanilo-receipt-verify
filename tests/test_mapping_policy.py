@@ -43,7 +43,7 @@ def test_cutover_can_be_disabled_and_policy_is_separate_from_verify():
     assert mapping_policy(e, cutover_at=None).status == "known"
     assert verify(e).status in ("invalid", "indeterminate")   # verify() is untouched by the helper
 
-# 0.2.1 audit (Claude's half, 2026-10-12): the cutover comparison must be on parsed
+# 0.2.1 audit (2026-10-12): the cutover comparison must be on parsed
 # instants, not strings; "…00:00:00.500Z" >= "…00:00:00Z" is False as text ('.' < 'Z').
 LEGACY = {"mapping_id": "agentoracle-v0.3-2026-05-30", "mapping_hash": OLD}
 
@@ -63,7 +63,7 @@ def test_cutover_boundary_one_millisecond_before_is_known():
     r = mapping_policy(env({**LEGACY, "signed_at": "2026-10-12T23:59:59.999Z"}), cutover_at="2026-10-13T00:00:00.000Z")
     assert r.status == "known"
 
-# Astra's audit half (2026-10-12): when the time rule applies and signed_at cannot be
+# 0.2.1 audit (2026-10-12): when the time rule applies and signed_at cannot be
 # evaluated, the result is "unknown" (time policy not evaluated), not "known".
 def test_legacy_id_with_unparseable_signed_at_is_unknown():
     for signed_at in ("2026-10-13T00:00:00+00:00", "not a time", "2026-12-01T00:00:00.1234Z"):
@@ -104,7 +104,7 @@ def test_bad_configuration_is_unknown_never_a_raise():
         assert any("configuration error" in n for n in r.notes), (kwargs, r.notes)
 
 
-# Astra's final check (2026-10-12)
+# 0.2.1 audit, final check (2026-10-12)
 def test_legacy_mapping_ids_generator_is_read_once_and_a_raising_generator_is_a_configuration_error():
     e = env({**LEGACY, "signed_at": "2026-12-01T00:00:00.000Z"})
     def good():

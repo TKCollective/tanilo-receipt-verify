@@ -137,7 +137,7 @@ def test_non_iterable_signatures_caught_before_the_loop(scalar, jwks_arg, jic):
     try/except in the signature loop ever runs, on both branches (with and
     without jwks_by_issuer) -- the `for sig_entry in signatures:` line
     itself raises TypeError for a non-iterable, regardless of what's inside
-    the loop body. This is the case Claude caught in review: an earlier
+    the loop body. This is the case found in review: an earlier
     version of this fix's notes claimed the `else:` branch (no
     jwks_by_issuer) was already safe against malformed `signatures` based on
     testing list-of-non-dict entries only, which iterate fine and never
@@ -157,7 +157,7 @@ def test_non_iterable_signatures_caught_before_the_loop(scalar, jwks_arg, jic):
 
 
 def test_negative_control_non_iterable_signatures_raises_on_pre_0_1_1_shape():
-    """Reproduces the exact defect Claude's review caught: on the pre-0.1.1
+    """Reproduces the exact defect found in review: on the pre-0.1.1
     else-branch shape, a non-iterable `signatures` value raises at the `for`
     statement itself, before its inner try/except ever runs -- regardless
     of jwks_by_issuer."""
